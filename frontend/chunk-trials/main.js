@@ -1,4 +1,5 @@
 import { recipeLabels, recipes } from './recipes.js';
+import { mountDigestWorkbench } from './digest/digest-workbench.js';
 
 const TRIALS_KEY = 'bundle-audit-desk:chunk-trials';
 const RECEIPTS_KEY = 'bundle-audit-desk:chunk-trial-receipts';
@@ -108,3 +109,6 @@ exportButton.addEventListener('click', () => {
 });
 
 refreshRuns();
+mountDigestWorkbench().catch(error => {
+  document.querySelector('#digest-status').textContent = `摘要工作台初始化失败：${error.message}`;
+});

@@ -1,8 +1,2 @@
-export async function checksumRows(rows) {
-  const input = new TextEncoder().encode(JSON.stringify(rows));
-  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', input));
-  return [
-    `${rows.length} 条记录 · ${input.byteLength} B`,
-    Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join(''),
-  ];
-}
+// 兼容入口：摘要计算已迁移到 digest/checksum.js，旧导入路径继续可用。
+export { checksumRows } from './digest/checksum.js';

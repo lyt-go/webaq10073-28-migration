@@ -43,6 +43,78 @@
         <p id="acceptance-status" role="status"></p>
         <button id="export" type="button" disabled>下载试测回执</button>
       </section>
+      <section aria-labelledby="digest-title" id="digest-workbench">
+        <h2 id="digest-title">校验制品摘要 · 回执迁移与复核台</h2>
+        <p class="hint">
+          新回执记录签发版本与登记范围（交互首开四条 / 完整复核八条）；迁移前已签发的旧回执保留原格式仍可查证。
+          只查证交互首开回执时不会装载第二段登记分包，真正核对第二段时才传对应材料。
+        </p>
+        <form id="digest-issue-form">
+          <label>摘要试测运行 <select id="digest-run" required></select></label>
+          <label>发布批次 <input id="digest-release" value="REL-2024-首版" maxlength="48" required></label>
+          <label>传输预算（字节） <input id="digest-budget" type="number" min="0" max="10000000" value="24000" required></label>
+          <button type="submit">按新格式签发</button>
+        </form>
+        <div id="digest-tables">
+        <h3>签发列表</h3>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">发布批次</th>
+              <th scope="col">回执格式</th>
+              <th scope="col">登记范围</th>
+              <th scope="col">摘要</th>
+              <th scope="col">当前办理去向</th>
+              <th scope="col">关联领取/补件</th>
+              <th scope="col">操作</th>
+            </tr>
+          </thead>
+          <tbody id="digest-receipt-rows"></tbody>
+        </table>
+        <h3>复核待办</h3>
+        <p>
+          <label>领取人署名 <input id="claim-reviewer" value="接手复核员" maxlength="48"></label>
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">复核员</th>
+              <th scope="col">用途</th>
+              <th scope="col">状态</th>
+              <th scope="col">原回执范围</th>
+              <th scope="col">原回执</th>
+              <th scope="col">说明</th>
+              <th scope="col">操作</th>
+            </tr>
+          </thead>
+          <tbody id="digest-claim-rows"></tbody>
+        </table>
+        <h3>出处补件（对外发布入口）</h3>
+        <form id="digest-supplement-form">
+          <label>关联四条旧回执 <select id="supplement-receipt" required></select></label>
+          <label>复核员 <input id="supplement-reviewer" value="复核员乙（对外发布入口）" maxlength="48" required></label>
+          <label>出处名称 <input id="supplement-label" placeholder="例如：首版构建登记存档" required></label>
+          <label>出处地址 <input id="supplement-uri" placeholder="https://example.org/archive/rel-2024" type="url" required></label>
+          <button type="submit">提交真实出处补件</button>
+        </form>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">复核员</th>
+              <th scope="col">关联旧回执</th>
+              <th scope="col">补件范围</th>
+              <th scope="col">出处</th>
+              <th scope="col">状态</th>
+              <th scope="col">操作</th>
+            </tr>
+          </thead>
+          <tbody id="digest-supplement-rows"></tbody>
+        </table>
+        </div>
+        <p id="digest-status" role="status"></p>
+        <div id="digest-verify-result" aria-live="polite"></div>
+        <button id="digest-reset" type="button" class="secondary">清除摘要台账（重新播种示例）</button>
+      </section>
     </main>
     <script type="module" src="./chunk-trials/main.js"></script>
   </body>

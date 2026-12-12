@@ -12,3 +12,17 @@ button { background: #164d3b; color: white; cursor: pointer; }
 button:disabled { background: #52615d; cursor: default; }
 ul { margin: .5rem 0 0; }
 output { font-weight: 600; }
+h3 { margin: 1.25rem 0 .5rem; }
+table { width: 100%; border-collapse: collapse; margin: .5rem 0; font-size: .92rem; }
+th, td { border: 1px solid #ccdad3; padding: .4rem .5rem; text-align: left; vertical-align: top; }
+th { background: #e8f1ec; }
+td.actions { display: flex; flex-wrap: wrap; gap: .35rem; border: none; background: transparent; }
+td.actions button { padding: .2rem .45rem; font-size: .85rem; }
+button.secondary { background: #52615d; }
+.hint { color: #41564e; font-size: .92rem; }
+.verification { border-radius: .375rem; padding: .75rem 1rem; margin-top: .75rem; }
+.verification.ok { background: #e3f3ea; border: 1px solid #2e7d5b; }
+.verification.bad { background: #fbe6e6; border: 1px solid #b0413e; }
+.verification code { word-break: break-all; }
+#digest-status.error { color: #b0413e; font-weight: 600; }
+code { font-family: ui-monospace, monospace; font-size: .85em; }

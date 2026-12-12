@@ -48,10 +48,11 @@ async function table(variant) {
 }
 
 async function digest(variant) {
-  const { checksumRows } = await import('./checksum.js');
-  const { default: first } = await import('./register-first.json');
+  const { checksumRows, loadFirstSegment, loadSecondSegment } = await import('./digest/checksum.js');
+  const first = await loadFirstSegment();
   if (variant === 'interactive') return checksumRows(first);
-  const { default: second } = await import('./register-second.json');
+  // 完整复核才动态装载第二段登记分包；交互首开不会请求该分包。
+  const second = await loadSecondSegment();
   return checksumRows([...first, ...second]);
 }
 
